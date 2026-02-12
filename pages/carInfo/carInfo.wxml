@@ -1,0 +1,182 @@
+<!--pages/map/map.wxml-->
+<view class="container  pad-b120">
+  <!-- <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="车辆详情" iconTheme="white" back="{{true}}" home="{{false}}" bindback="handerback" bindhome="handerhome" color="#fff">    
+      </navBar>
+  </view> -->
+  <view class="map_box">
+    <!-- <view class="notesBox">
+      <view class="disinfection notesBox_con" bindtap="getXSlist">
+        <view class='iconfont  icon-container' > </view>
+        <view class="notesBox_text">记录</view>
+      </view>
+     <view class="vehiclePlan notesBox_con" bindtap="vehiclePlan">
+        <view class='iconfont  icon-carryout' > </view>
+        <view class="notesBox_text">计划</view>
+      </view> 
+    </view> -->
+    <view wx:if="{{hasPosition}}">
+    <!--show-compass  属性是否显示3D罗盘控件 -->
+      <map
+          class="myMap"
+          id="myMap"
+          latitude="{{latitude}}"
+          longitude="{{longitude}}"
+          markers="{{markers}}"
+          controls="{{controls}}" 
+          scale="13"
+          covers="{{covers}}"
+          show-location
+          bindmarkertap="markertap"
+          bindregionchange="regionchange"
+          bindcontroltap="controltap"
+          bindtap='bindMapTap'
+        >   
+        </map>
+        <view class="setCenter">
+          <text wx:if="{{isCenter}}" class='iconfont  icon-aim-01'  style="color:#000;font-size: 52rpx;"> </text>
+          <text wx:else="{{!isCenter}}" class='iconfont  icon-aim' bindtap="moveTolocation"  style="color:#000;font-size: 42rpx;"> </text>
+        </view>
+    </view>
+    <!--未获取设备定位信息-->
+    <view class="w-100 pad-b40 bg-F9"  wx:else>
+      <view class="mar-b45" style="padding-top: 60rpx; margin-bottom: 45rpx;"> 
+        <image  class="banner-denied" src="../../img/noPosition.png"></image>
+      </view>
+      <view class="noPage-text">暂无定位</view>
+    </view>
+  </view>
+  <view class="container carInfoBox">
+    <view class="pad-t40">
+        <view class="secTitle mar-b30 ">车辆信息</view>
+        <view class="carInfoCon">
+          <view class="col-2">
+            <view class="first-text mar-b10 lineH45">自编号</view> 
+            <view class="sec-text">{{customNo}}</view>
+          </view>
+          <view class="col-2">
+            <view class="first-text mar-b10 lineH45">车牌号</view> 
+            <view class="sec-text">{{vehicleNo}}</view>
+          </view>
+          <view class="col-2">
+            <view class="first-text mar-b10 lineH45">线路</view> 
+            <view class="sec-text">{{lineNo}}</view>
+          </view>
+          <view class="col-2">
+            <view class="first-text mar-b10 lineH45">所属机构</view> 
+            <view class="sec-text">{{deptName}}</view>
+          </view>
+        </view>
+        <!-- <view class=" d-flex flex-space-between flex-align-center">
+          <view> 
+            <text class="numberplate">{{customNo}} </text>
+            <text class="busNum">{{vehicleNo}} </text>
+          </view>
+          <view>
+            <text class="stateTip {{online ? 'onLine' : 'offLine' }} ">{{online ? '在线' : '离线'}}</text>
+            
+          </view>
+        </view> -->
+      </view>
+      <view class="department">
+        <view class="secTitle mar-b30 mar-t40">设备信息  <text class='iconfont  icon-sync' bindtap="syncInfo"> </text></view>
+        <!-- <text class="sec-text">{{deptName}} </text> -->
+        <view class="col-1" wx:for="{{equipmentList}}" wx:for-item="item" wx:key="index" wx:for-index="index">  
+        <!-- padding: 20rpx 30rpx; -->
+          <view class="first-text border-b ">
+          <view> 设备编码 <text class="sec-text ml-10">{{item.deviceNo}} </text> </view>
+          <text wx:if="{{item.online}}" >
+          <!-- 操作状态 BYTE 0 表示无操作；1 表示正在消毒，2 表示正在清洗-->
+            <text  class="stateTip {{item.status == '0' ? 'onLine' : 'isWork'}}"> {{item.status == '0' ? '在线' : " 工作中"}} </text>   
+          </text> 
+          <text wx:else class="stateTip offLine" > 离线</text>
+          </view>
+          <view class="depInfo">
+            <view class="depInfo_item border-r">
+            <view>
+              <view class="secText">蓄水箱</view>
+              <text class="secText_p {{item.waterLevel == 0 ? 'color-suc' : 'color_yellow ' }} ">  {{item.waterLevel == 0 ? '正常' : '缺液' }}</text>
+            </view>
+            </view>
+            <!-- <view class="depInfo_item border-r">
+              <view>
+                <view class="secText">雾化箱</view>
+                <text class="secText_p">{{item.temp}}°C</text>
+              </view>
+            </view> -->
+            <view class="depInfo_item">
+              <view>
+                <view class="secText">安装位置</view>
+                <text class="secText_p"> {{ item.posFlag ? posFlagS[item.posFlag] : '--'}} </text>
+              </view>
+            </view>
+            <view class="depInfo_item border-r">
+              <view>
+                <view class="secText"> {{item.isWorking ? '本次' : '上次'}}消杀时间</view>
+                <text class="secText_p">{{item.disinfectionTime}}</text>
+              </view>
+            </view>
+            <view class="depInfo_item ">
+              <view>
+                <view class="secText">{{item.isWorking ? '预计' : '上次'}}消杀时长</view>
+                <text class="secText_p"> {{item.isWorking ? disinfectTimeLong : item.timeLong}}分钟</text>
+              </view>
+            </view>
+            <view class="depInfo_item border-r">
+              <view>
+                <view class="secText">{{item.isWorking ? '本次' : '上次'}}消杀情况
+                  <van-icon wx-if="{{item.disinfectionStatus > 0}}" name="warning" size="16px" color="#FAAD14"/></view>
+                <text wx:if="{{item.isWorking}}" class="color_yellow"> 工作中</text>
+                <text wx:else class="secText_p {{item.disinfectionStatus > 0 ?  'color_yellow' : ' color-suc' }} "> {{stateData[item.disinfectionStatus]}}</text>
+              </view>
+            </view>
+            <view class="depInfo_item "></view>
+          </view>
+          <view class="singleBox" wx:if="{{equipmentList && equipmentList.length>1}}">
+            <view wx:if="{{item.status == 0}}" class="singleBtn" bindtap="nowXSFun" data-type="{{item.deviceNo}}">独立消杀</view>
+            <view wx:if="{{item.online && item.status >0}}" class="singleBtn" data-type="{{item.deviceNo}}" bindtap="stopWork"> 结束消杀</view>
+          </view>
+        </view>
+      </view>
+      <!-- <view class="carInfoCon"> 
+       <view class="col-2">
+        <view class="first-text mar-b10 lineH45">设备号</view> 
+         <view class="sec-text">{{deviceNo}}</view>
+        </view>
+       <view class="col-2">
+        <view class="first-text mar-b10 lineH45">上次消杀情况
+          <van-icon wx-if="{{disinfectionStatus > 0}}" name="warning" size="16px" color="#FAAD14"/>
+        </view> 
+         <view class="sec-text color-suc">
+          <text class="{{disinfectionStatus > 0 ?  'color_yellow' : ' color-suc' }} "> {{stateData[disinfectionStatus]}}</text>
+         </view>
+       </view>
+    
+      </view> -->
+
+  </view>
+</view>
+<!--底部固定按钮-->
+<view class="footerBtn">
+  <view class="footerBtns">
+    <view wx:if="{{equipXSNum !== equipNum}}" bindtap="nowXSFun" class="nowBtn editBtn" data-type = "all">
+      <text class='iconfont  icon-kaishi2' > </text>
+      开始消杀
+    </view>
+    <view wx:if="{{equipXSNum == equipNum}}" bindtap="stopWork"  class="editBtn" data-type = "all">
+      <text class='iconfont  icon-jieshuqiandao' > </text>
+      停止消杀
+    </view>
+  </view>
+  <view style="height: {{ safeBottom >0 ? safeBottom : 8 }}rpx;width: 100%;"></view>
+</view>
+<van-overlay show="{{ showState }}"  z-index ="101">
+  <view class="wrapper">
+    <view class="wrapperBox">
+      <van-icon class="closeBtn" name="close"  bind:click="onClickHide" />
+      <view class="workList"  wx:for="{{workList}}" wx:for-item="item" wx:key="index" wx:for-index="index">
+        <view class="sec-text ">{{item.deviceNo }}({{item.posFlag}}) {{item.resultMsg }}</view>
+      </view>
+    </view>
+  </view>
+</van-overlay>

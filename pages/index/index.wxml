@@ -1,0 +1,100 @@
+<!--pages/index/index.wxml-->
+<wxs module="setArr" src="../../utils/setArr.wxs"></wxs>
+<view class="container">
+ <!--置顶-->
+ <view class="backTop" wx-if="{{backTop}}" bindtap="backTopFun">
+    <text class='iconfont  icon-vertical-align-top backTop_icon' > </text> 
+    <text class="backTop_text">置顶</text>
+  </view>
+  <!--搜索-->
+  <view class="searchBox " >
+    <!-- <image style="position: absolute;width: 100%;height: 100%;top:0;z-index: 1;" src="../../img/searchBg.png"></image> -->
+    <view class='top-search'  bindtap="toSearch">
+    <text class="">{{searchText}}</text>
+    <van-icon name="search" style="font-size: 32rpx;"/>
+    <!-- <text class='iconfont  icon-FZ-04-dizhi' style='color:pink;font-size:40rpx;'> 测试icon </text>  -->
+    </view>
+  </view>
+ 
+  
+    <!--公交车消杀列表-->
+    <!-- style="margin-top: {{navigationBarAndStatusBarHeight}}px;" -->
+  <view >
+    <van-tabs bind:click="tabClick" sticky border="false" color="#275BA7" title-active-color="#275BA7" offset-top="{{ navigationBarAndStatusBarHeight+47 }}">
+      <van-tab title="净化">
+          <view class="busBox">
+            <view class="purify busItem"  wx:for="{{purifyList}}" wx:for-item="item" wx:key="index" wx:for-index="index" bindtap="toPurifyInfo" data-item ="{{item}}">  
+              <view class="purifyTitle">
+                <view class="titleCar">
+                  <text class="carNum afterLine"> {{item.vehicleNo}}</text>
+                  <text class="numberplate carNum">{{item.customNo}}  </text> 
+                </view>
+                <view  class="stateTip  {{item.deviceList[0].online ? 'onLine' : 'offLine'}}"> {{item.deviceList[0].online ? '在线': '离线'}}</view>
+              </view>
+              <view wx:if="{{item.deviceList[0].online}}">
+                <view class="purifyInfo" wx:for="{{item.deviceList}}" wx:for-item="a" wx:key="ind" wx:for-index="ind" >
+                  <view class="purifyInfo-item"><text class="desc">AQI</text> {{a.AQI}}
+                  <text class="AQItap {{'level'+setArr.checkArray(AQIarr,a.AQI)}}">{{AQItap[setArr.checkArray(AQIarr,a.AQI)]}}</text> 
+                  </view>
+                  <view class="purifyInfo-item"><text class="desc">温度</text>{{a.Temp}}<text class="sub">°C</text></view>
+                  <view class="purifyInfo-item"><text class="desc">PM2.5</text>{{a.PM25}}<text class="sub">ug/m³</text> </view>
+                  <view class="purifyInfo-item"><text class="desc">TVOC</text> {{a.TVOC}}<text class="sub">mg/m³</text> </view>
+                </view>
+              </view>
+            </view>
+            
+          </view>
+      </van-tab>
+      <van-tab title="消杀">
+        <view class="busBox">
+          <van-checkbox-group value="{{ vehicleResult }}" bind:change="vehicleCheck">
+            <view class="busList"   wx:for="{{busList}}" wx:for-item="list" wx:key="index" wx:for-index="index">
+              <van-checkbox class="busCheckbox" name="{{list.customNo}}"> </van-checkbox>
+              <carList 
+              vehicleNo="{{list.vehicleNo}}"
+              vehicleId= "{{list.vehicleId}}"
+              customNo="{{list.customNo}}"
+              waterLevel="{{list.waterLevel}}" 
+              fogLevel='{{list.fogLevel}}' 
+              deviceStatus="{{list.deviceStatus}}" 
+              deptName="{{list.deptName}}"
+              deviceNo = "{{list.deviceNo}}" 
+              lineNo= "{{list.lineNo}}"
+              online= "{{list.online}}"
+              state = "{{list.state}}"
+              waterLevel = "{{list.waterLevel}}"
+              num= "{{list.deviceList.length}}"
+              deviceNos = "{{list.deviceNos}}"
+              disinfectTimeLong = "{{list.disinfectTimeLong}}"
+              posFlagitem = "{{list.posFlagitem}}"
+              bindtoCarInfo="toCarInfo"
+              /> 
+            </view>
+          </van-checkbox-group>
+        </view>
+        <!--底部固定按钮-->
+        <view class="footerBtn" wx:if="{{vehicleResult.length>0 }}">
+          <view class="footerBtns">
+            <view  bindtap="nowXSFun" class="nowBtn editBtn" >
+              <text class='iconfont  icon-kaishi2' > </text>
+              开始消杀
+            </view>
+          </view>
+          <view style="height: {{ safeBottom >0 ? safeBottom : 8 }}rpx;width: 100%;"></view>
+        </view>
+      </van-tab>
+    
+    </van-tabs>
+    </view>
+ 
+  <view class="w-100" style="margin-top: 1rpx; margin-bottom: 45rpx;" wx:if="{{tabStyle == 0 ? purifyList.length< 1 : busList.length< 1}}">
+    <view class="mar-b45"> 
+      <image  class="banner-denied" src="../../img/denied.png"></image>
+    </view>
+    <view class="login-text">
+      无数据
+    <!-- 手机号暂无权限，请联系管理员 -->
+    </view>
+  </view>
+</view>
+<van-toast id="van-toast" />

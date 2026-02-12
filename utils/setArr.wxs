@@ -1,0 +1,24 @@
+var setArr = {    
+  //二分法计算最近的数组下标
+  checkArray: function (arr, val)  {       
+    var low = 0
+    var high = arr.length - 1
+    while (low <= high) {
+        mid = (low + high) / 2
+        mid = Math.ceil(mid); //向上取整
+        guess = arr[mid]
+        if (guess == val) {
+            return mid
+        } else if (guess > val) {
+            high = mid - 1
+        } else {
+            low = mid + 1
+        }
+    }
+    // console.log('low:', low,'high:', high)
+    return high
+  }
+}
+module.exports = {
+  checkArray: setArr.checkArray
+}

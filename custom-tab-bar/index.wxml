@@ -1,0 +1,23 @@
+
+<van-tabbar 
+  active="{{ active }}" 
+  inactive-color="#333"
+  active-color="#275BA7"
+  z-index="9999"
+> 
+  <van-tabbar-item class="custom-tab-bar-wrapper" custom-class="custom-tabbar-item" wx:for="{{list}}" wx:for-item="item" wx:key="index" bindtap="switchTab" data-path= "{{item.pagePath}}" data-index="{{index}}" >
+    <image
+      slot="icon"
+      src="{{ item.icon }}"
+      mode="aspectFit"
+      style="width: 40rpx; height:40rpx;"
+    />
+    <image
+      slot="icon-active"
+      src="{{item.selectedIcon}}"
+      mode="aspectFit"
+      style="width: 40rpx; height:40rpx"
+    />
+    <view class="text">{{ item.text }}</view>
+  </van-tabbar-item>
+</van-tabbar>

@@ -1,0 +1,26 @@
+
+<view class="purifyInfo">
+  <view class=" d-flex flex-align-center recordItem">
+    <text class="customNo">T886D</text> 
+    <text> 浙A56AD123</text>
+    <text class="stateTip onLine ml-20">在线</text>
+  </view>
+  <view class="purifyTab">
+    <text class="{{type == 0 ? 'active' : ''}}" bindtap="changeTab" data-type= '0' >24小时</text>
+    <text class="{{type == 1 ? 'active' : ''}}" bindtap="changeTab" data-type= '1' >7日 </text>
+    <text class="{{type == 2 ? 'active' : ''}}" bindtap="changeTab" data-type= '2' >30日</text>
+  </view>
+  <view class="purifyBox">
+    <ec-canvas id="chartPurify" canvas-id="chartPurify" ec="{{ purifychart }}"></ec-canvas>
+  </view> 
+    <view class="purifyList">
+      <view class="purifyItem purifyTitle" >
+        <text>时间</text>
+        <text>AQI</text>
+      </view>
+      <view class="purifyItem" wx:for="{{purifyList}}">
+        <text>{{item.time}}</text>
+        <text>{{item.num}}</text>
+      </view>
+    </view>
+</view>

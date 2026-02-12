@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "navBar": "../component/navBar/navBar",
+    "van-toast": "@vant/weapp/toast/index",
+    "noData": "../component/noData/noData",
+    "carList": "../component/carlist/carList",
+    "van-checkbox": "@vant/weapp/checkbox/index",
+    "van-checkbox-group": "@vant/weapp/checkbox-group/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-tag": "@vant/weapp/tag/index"
+  },
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 30
+}

@@ -1,0 +1,125 @@
+/* pages/purifyInfo.wxss */
+page{
+  background: #fff;
+}
+ec-canvas {
+  width: 100%;
+  height: calc(100vh - 473px);
+}
+.canvasBox{
+  width: 100%;
+  height:calc(100vh - 473px);
+}
+/* 净化 */
+.purify {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 40rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+}
+.purifyTitle{
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 0rpx;
+  align-items: center;
+}
+.titleCar .numberplate{
+  position: relative;
+}
+.titleCar .carNum{
+  display: inline-block;
+  min-width: 150rpx;
+  font-family: PingFangSC-Semibold;
+  font-size: 36rpx;
+  color: #000000;
+  font-weight: 600;
+  padding-right: 10rpx;
+  margin-right:10rpx;
+}
+.titleCar .numberplate::after{
+ position: absolute;
+ width: 2px;
+ height: 38rpx;
+ content: '';
+ background: #000000;
+ right: 0;
+}
+.purifyTime{
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.40);
+  font-weight: 400;
+  line-height: 36rpx;
+}
+
+.purifyInfo{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+}
+.purifyInfo-item{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column ;
+  font-family: PingFangSC-Regular;
+  font-size: 36rpx;
+  color: #000000;
+  line-height: 50rpx;
+  font-weight: 400;
+  border-bottom: 1px solid #E5E5E5 ;
+  padding: 40rpx 30rpx;
+  border-right: 1px solid #E5E5E5 ;
+}
+.itemNum{
+  font-size: 50rpx;
+  color: #000000;
+  line-height: 70rpx;
+  font-weight: 400;
+
+}
+.itemDesc{
+  font-size: 32rpx;
+  color: rgba(0,0,0,0.40);
+  text-align: center;
+  font-weight: 400;
+}
+.purifyInfo-item:nth-child(2n){
+  border-right: none;
+}
+.purifyInfo-item:nth-child(5){
+  border-bottom:none;
+}
+.purifyInfo-item:nth-child(6){
+  border-bottom:none
+}
+.stateTip{
+  color: #fff;
+}
+.sup{
+  font-size: 20rpx;
+}
+.sub{
+  font-size: 34rpx;
+}
+.temp0{
+  background:#7D9FF3;
+}
+.temp1{
+  background:#07C160;
+}
+.temp2{
+  background:#EFC957;
+}
+.humi0{
+  background:#EFC957;
+}
+.humi1{
+  background:#07C160;
+}
+.humi2{
+  background:#7D9FF3;
+}

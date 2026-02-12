@@ -1,0 +1,60 @@
+<!--pages/carInfo/disinfection/disinfection.wxml-->
+<view class="container bg-white pad-b120">
+  <!-- <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="消杀记录"  iconTheme="white"  back="{{true}}" home="{{false}}" bindback="handerback" bindhome="handerhome" color="#fff">    
+      </navBar>
+  </view> -->
+  <view wx:if="{{notesList.length>0}}">
+  <view class="choseBox ">
+    <text class="choseText" bindtap="choseTime">{{choseText}} <text class='iconfont icon-calendar' > </text></text>
+  </view>
+    <view class="container notesList" wx:for="{{notesList}}" wx:key="{{index}}" >
+      <view class="timeTitle">{{item}}</view>
+      <view class="w-100 timeItem" wx:for="{{disinfection}}" wx:for-item="ind" wx:key="id"  wx:if="{{item == ind.data}}">
+        <view class="w-100 d-flex flex-space-between flex-align-center timeCon " >
+          <view class="timeBox">
+            <text class="mar-r50 min-w100">{{ind.time}}</text>
+            <text>{{ind.timeLong}}</text>
+          </view>
+          <view class="operBox">
+            <block>
+              <text wx-if="{{ind.mode == 3 }}" class="stateTip isPlan mar-r13"> 计划</text>
+              <text wx-if="{{ind.mode == 2 }}" class="stateTip isHand mar-r13"> 手动</text>
+              <text wx-if="{{ind.mode == 1 }}" class="stateTip isOrder mar-r13"> 命令</text>
+            </block>
+            <block>
+              <text  class="stateTip {{ind.status == 0 ? 'onLine' : 'isFail' }} " bindtap="getState" data-state="{{ind.status}}" data-resultMsg= "{{ind.resultMsg}}" data-all="{{ind}}"> {{ind.status == 0 ? '成功' : '失败'}} </text>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="bg-white container boxS" >
+    <noData  noDataBg="../../../img/noPosition.png" textTips="暂无数据" marginTop="170rpx" imgW="416rpx" imgH="365rpx"> </noData>
+  </view>
+</view>
+<!-- 时间选择面板 -->
+<van-calendar
+  show="{{ showPlan }}"
+  type="range"
+  formatter="{{ formatter }}"
+  min-date= "{{minDate}}"
+  color="#214F8E"
+  bind:close="closePlan"
+  bind:confirm="getTimeing"
+/>
+<!-- 成功失败信息显示 1 是 '成功'  '失败' -->
+<van-overlay show="{{ showState }}" bind:click="onClickHide">
+  <view class="wrapper">
+    <view class="wrapperBox">
+      <icon class="wrapper-img text-center mar-b30" type="{{stateInfo.status == 0 ? 'success' : 'warn'}}" size="80"></icon>
+      <view class="icon-box-ctn">
+        <view class="first-title  text-center {{stateInfo.status  == 0 ? 'color-suc  mar-b30' : 'color-fail' }} ">消杀{{stateInfo.status  == 0  ? '成功' : '失败'}}</view>
+        <view class=" three-text color-block text-center mar-b30" wx:if="{{stateInfo.status != 0}}">{{stateInfo.resultMsg}}</view>
+        <view class="stateTip w-100 text-center color-999">时间：{{stateInfo.disinfectionTime}}</view>
+        <view class="stateTip w-100 text-center color-999">时长：{{stateInfo.timeLong}}min</view>
+      </view>
+    </view>
+  </view>
+</van-overlay>

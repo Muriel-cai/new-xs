@@ -1,0 +1,16 @@
+<!--pages/index/component/searchBox.wxml-->
+<view class="w-100 ">
+    <!--搜索-->
+    <view class="searchBox " style="{{topStyle}}">
+      <view class='top-search'  bindtap="toSearch">
+      <text class="">{{searchText}}</text>
+      <van-icon name="search" style="font-size: 32rpx;"/>
+      <!-- <text class='iconfont  icon-FZ-04-dizhi' style='color:pink;font-size:40rpx;'> 测试icon</text>  -->
+      </view>
+    </view>
+    <!--置顶-->
+    <view class="backTop" wx-if="{{backTop}}" bindtap="backTopFun">
+      <text class='iconfont  icon-vertical-align-top backTop_icon' > </text> 
+      <text class="backTop_text">置顶</text>
+    </view>
+</view>

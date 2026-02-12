@@ -1,0 +1,29 @@
+<!--公交车列表-->
+
+<view class="busItem " bindtap="toCarInfo">
+    <view class="busItem-name">
+      <view >
+        <text class="numberplate">{{customNo}} </text>
+        <!-- <text class="busNum">{{vehicleNo}} </text> -->
+        <!--waterLevel :蓄水箱水位 0- 正常 1：缺水;fogLevel: 雾化箱水位 1-缺水 0-正常 -->
+        <van-icon wx-if="{{waterLevel >0}}" name="warning" size="16px" color="#FAAD14"/>
+      </view>
+      <view>
+        <!-- 设备状态 0-离线 1-在线 2-工作中 -->
+        <!-- <text wx-if="{{deviceStatus == 1 }}" class="stateTip onLine"> 在线</text>
+        <text wx-if="{{deviceStatus == 0 }}"  class="stateTip offLine">离线</text>
+        <text wx-if="{{deviceStatus == 2 }}" class="stateTip isWork"> 工作</text> -->
+        <view  class="stateTip  {{online ? 'onLine' : 'offLine'}}"> {{online ? '在线': '离线'}}</view>
+        <view  class="stateTip isWork ml-10 {{state ? 'isWorked' : 'isWork'}}"> 当日{{state ? '已消': '未消'}}</view>
+      </view>
+    </view>
+    <view class="busItem-text">
+        <view class="busItem-p">
+          {{vehicleNo}} <view class="line" wx:if="{{lineNo}}"></view> <text>{{lineNo}}</text>
+          <view class="line" wx:if="{{num >1}}"></view>
+          <text class="busItem-p">{{num >1 ? num+"台设备" :''}} </text> 
+        </view>
+      
+      </view>
+   
+  </view>

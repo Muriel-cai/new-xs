@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index",
+    "navBar": "../component/navBar/navBar",
+    "van-overlay": "@vant/weapp/overlay/index"
+  },
+  "navigationBarTitleText" :"车辆详情"
+}

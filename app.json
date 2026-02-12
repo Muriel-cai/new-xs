@@ -1,0 +1,90 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/info/info",
+    "pages/carInfo/carInfo",
+    "pages/index/driver/driver",
+    "pages/carInfo/disinfection/disinfection",
+    "pages/me/me",
+    "pages/operation/operation",
+    "pages/index/searchList/searchList",
+    "pages/carInfo/vehiclePlan/vehiclePlan",
+    "pages/logs/logs",
+    "pages/me/account/account",
+    "pages/me/company/company",
+    "pages/working/working",
+    "pages/component/searchBox/searchBox",
+    "pages/component/footerBtn/footerBtn",
+    "pages/component/carlist/carList",
+    "pages/component/noData/noData",
+    "pages/component/tabbar/tabbar",
+    "custom-tab-bar/index",
+    "pages/device/device",
+    "pages/record/record",
+    "pages/info/branch/branch",
+    "pages/purifyDetails/index",
+    "pages/record/disinfectionList/index",
+    "pages/record/offList/index",
+    "pages/record/lackList/index",
+    "pages/record/purifyInfo/index",
+    "pages/history/index",
+    "pages/record/recordPurify/index",
+    "pages/record/recordDisin/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#275BA7",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "公共消杀",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#275BA7",
+    "backgroundColor": "white",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "消杀",
+        "icon": "./img/xiaoshaF.png",
+        "selectedIcon": "./img/xiaoshaL.png"
+      },
+      {
+        "pagePath": "pages/record/record",
+        "text": "信息",
+        "icon": "../img/recordL.png",
+        "selectedIcon": "../img/recordF.png"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "信息",
+        "icon": "../img/recordL.png",
+        "selectedIcon": "../img/recordF.png"
+      },
+      {
+        "pagePath": "pages/info/info",
+        "text": "统计",
+        "icon": "../img/censusF.png",
+        "selectedIcon": "../img/censusL.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "个人中心",
+        "icon": "./img/meF.png",
+        "selectedIcon": "./img/meL.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "van-icon": "@vant/weapp/icon/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取你当前位置信息用于小程序位置接口的效果展示"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,87 @@
+/* pages/record/record.wxss */
+.recordBox{
+  position: relative;
+  margin-top:20rpx;
+}
+.recordBox .recordItem {
+  display: flex;
+  align-items: flex-start;
+  align-items: center;
+  margin-bottom: 20rpx;
+  background: #fff;
+  padding: 21rpx 30rpx;
+  font-size: 34rpx;
+  color: #000000;
+  font-weight: 400;
+}
+.recordBox .recordItem .recordImg{
+  display: inline-block;
+  width: 73rpx;
+  height: 73rpx;
+  margin-right: 30rpx;
+}
+
+.purifyInfo{
+  position: relative;
+}
+.purifyTitle{
+  padding: 20rpx 30rpx;
+}
+.purifyTab{
+  padding: 20rpx ;
+  display: flex;
+  justify-content:space-around;
+  align-items: center;
+  font-size: 30rpx;
+  color: #000;
+  text-align: center;
+  font-weight: 500;
+}
+.active{
+  position: relative;
+  color: #275BA7;
+}
+.active::after{
+  position: absolute;
+  content: '';
+  width: auto;
+  height: 4rpx;
+  bottom:-15rpx;
+  left:-10%;
+  right:0;
+  border-radius: 2rpx;
+  background: #275BA7 ;
+}
+.purifyBox{
+  width: 100%;
+  height: 360rpx;
+  background: #fff;
+  border-radius: 10px;
+}
+.purifyList{
+  position: relative;
+  padding: 30rpx;
+  background: #fff;
+}
+.purifyItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2,auto);
+  text-align: center;
+  padding: 16rpx ;
+  border-bottom: 1px solid rgba(229,229,229,1);
+  font-size: 28rpx;
+  color: rgba(0,0,0,0.40);
+  font-weight: 400;
+}
+.purifyItem:last-child{
+  border-bottom: none;
+}
+.purifyTitle{
+  color: #000;  /**/
+}
+
+.chartBarBox{
+  width: 100%;
+  height: 600rpx;
+}

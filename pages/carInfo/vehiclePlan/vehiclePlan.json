@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "navBar": "../../component/navBar/navBar"
+  },
+  "navigationBarTitleText" :"消杀计划"
+}

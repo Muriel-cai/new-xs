@@ -1,0 +1,65 @@
+page{
+  background: #fff;
+}
+.min-w100{
+  display: inline-block;
+  min-width: 200rpx;
+}
+.choseBox{
+  height: 48rpx;
+  color: #275BA7;
+  text-align: right;
+  line-height: 38rpx;
+  font-size: 26rpx;
+  padding: 10rpx 30rpx 0;
+  background: #F9F9F9;
+}
+.choseText{
+  display: inline-block;
+  margin-right: 10rpx;
+}
+.notesList{
+  position: relative;
+  width: 100%;
+}
+.timeTitle{
+  position: relative;
+  width: 100%;
+  height: 60rpx;
+  line-height: 60rpx;
+  background: #F9F9F9;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.85);
+  font-weight: 400;
+  padding: 0 30rpx ;
+}
+.timeItem{
+  position: relative;
+}
+.timeCon{
+  height: 89rpx;
+  line-height: 89rpx;
+  border-bottom: 2rpx solid rgba(229,229,229,1);
+  padding: 0 30rpx;
+}
+.wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+ 
+}
+.wrapperBox{
+  width: 560rpx;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 24px;
+  margin: 0 auto;
+  padding: 60rpx 38rpx 40rpx;
+}
+.wrapper-img{
+  display: block;
+  margin: 0 auto;
+}

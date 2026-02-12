@@ -1,0 +1,16 @@
+<view class="recordBox">
+  <view class="recordItem" bindtap="toDisinfectionList">
+    <image class="recordImg" src="../../img/info/xsRecord.png"></image>
+    <text>消杀记录</text>
+  </view>
+  <view class="recordItem" bindtap="toLackList">
+    <image class="recordImg" src="../../img/info/fluidNum.png"></image>
+    <text>缺液列表</text>
+  </view>
+  <view class="recordItem" bindtap="toOffList">
+    <image class="recordImg" src="../../img/info/offlineNum.png"></image>
+    <text>离线列表</text>
+  </view>
+</view>
+
+

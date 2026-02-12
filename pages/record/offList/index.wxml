@@ -1,0 +1,31 @@
+<view class="offBox"> 
+ <view class="statusBox d-flex ">
+  <!-- <text class="offType {{status == 0 ? 'active' : '' }}" bindtap="setType" data-type ="0">全部</text> -->
+  <text class="offType  {{status == 1 ? 'active' : '' }}" bindtap="setType" data-type ="1">净化</text>
+  <text class="offType  {{status == 2 ? 'active' : '' }}" bindtap="setType" data-type ="2">消杀</text>
+ </view>
+ <view wx:if="{{status !=2}}">
+    <view class="offNum">净化当前共{{offPurifyNum}}辆离线</view>
+    <view class="offList"  wx:for="{{offList}}" wx:for-item="ind" wx:key="id" >
+      <view class=" d-flex flex-space-between offItem ">
+        <view>
+          <text class="customNo">{{ind.customNo}}</text> 
+          <text> {{ind.vehicleNo}}</text>
+        </view>
+        <text class="stateTip offTip">离线</text>
+      </view>
+    </view>
+  </view>
+  <!---->
+  <view wx:if="{{status !=1}}">
+    <view class="offNum">消杀当前共{{offDisNum}}辆离线</view>
+    <view class="offList"  wx:for="{{offList}}" wx:for-item="ind" wx:key="id" >
+      <view class=" d-flex  flex-align-center offItem ">
+        <text class="afterLine"> {{ind.vehicleNo}}</text>
+        <text class="customNo">{{ind.customNo}}</text> 
+        <text class="stateTip offTip">离线</text>
+      </view>
+    </view>
+  </view>
+ 
+</view>

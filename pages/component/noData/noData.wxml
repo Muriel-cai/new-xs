@@ -1,0 +1,7 @@
+<!--pages/noData/noData.wxml-->
+<view class="w-100 container"  style="margin-Top: {{marginTop}}" >
+  <view class="mar-b45" style="margin-bottom:{{marginBottom}};padding-top: 80rpx;"> 
+    <image  class="banner-denied" style="width:{{imgW}}; height:{{imgH}}" src="{{noDataBg}}"></image>
+  </view>
+  <view wx:if="{{textTips}}" class="noText">{{textTips}}</view>
+</view>

@@ -1,0 +1,30 @@
+@import '../../../css/style.wxss';
+@import '../../../app.wxss';
+.recordItem{
+  padding: 20rpx 30rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  border-bottom:1px solid rgba(229,229,229,1);
+  color: #000;
+  font-size: 34rpx;
+  background: #fff;
+}
+.afterLine{
+  padding-right:30rpx ;
+}
+.afterLine::after{
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  right: 14rpx;
+  width: 1px;
+  height: 36rpx;
+  background: #333;
+}
+.icon-right{
+  display: inline-block;
+  width: 50rpx;
+  height: 50rpx;
+  font-size: 40rpx;
+  color:rgba(0,0,0,0.6);
+}

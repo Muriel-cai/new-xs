@@ -1,0 +1,70 @@
+<!--司机首页-->
+<view class="w-100 topSelf">
+  <view class="searchBox " style="{{topStyle}}">
+      <!-- <image style="position: absolute;width: 100%;height: 100%;top:0;z-index: 1;" src="../../img/searchBg.png"></image> -->
+      <view class='top-search'  bindtap="toSearch">
+      <text class="">{{searchText}}</text>
+      <van-icon name="search" style="font-size: 32rpx;"/>
+      <!-- <text class='iconfont  icon-FZ-04-dizhi' style='color:pink;font-size:40rpx;'> 测试icon</text>  -->
+      </view>
+    </view>
+    <!--置顶-->
+    <view class="backTop" wx-if="{{backTop}}" bindtap="backTopFun">
+      <text class='iconfont  icon-vertical-align-top backTop_icon' > </text> 
+      <text class="backTop_text">置顶</text>
+    </view>
+    <view class="userInfo mar-b30"  >
+      <view class="userInfo-con">
+        <view class="picBox">
+          <image
+            style="width: 140rpx; height: 140rpx; background-color: #eeeeee;border-radius: 50%;"
+            src="{{avatar}}"
+          ></image>
+        </view>
+        <view class="textInfo">
+          <view class="w-100">
+            <view class="userText userNum  d-flex flex-space-between">
+            <text class="phoneNum">{{phoneNum}}</text>
+            <view class="toSelf" bindtap='toSelf'> 
+              <view class='iconfont  icon-setting' style='color:#fff;font-size:30rpx;'> </view>
+            </view>
+            </view>
+            <view class="userText userquit">
+              <text> {{deptName}} </text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="busList w690"   wx:for="{{busList}}" wx:for-item="item" wx:for-index="index">
+    <view class="busItem "  bindtap="toCarInfo">
+      <view class="leftC">
+          <van-checkbox value="{{ item.customNo }}" bind:change="onChange"  checked-color="#275BA7"></van-checkbox>
+            <!-- <checkbox value="{{item.name}}" checked="{{item.checked}}" /> -->
+          </view>
+      <view class="busItem-name">
+        <view >
+          <text class="numberplate">{{item.customNo}} </text>
+          <!--waterLevel :蓄水箱水位 0- 正常 1：缺水;fogLevel: 雾化箱水位 1-缺水 0-正常 -->
+          <van-icon wx-if="{{item.waterLevel == 1 || item.fogLevel == 1}}" name="warning" size="16px" color="#FAAD14"/>
+        </view>
+        <view>
+          <!-- 设备状态 0-离线 1-在线 2-工作中 -->
+          <text wx-if="{{item.deviceStatus == 1 }}" class="stateTip onLine"> 在线</text>
+          <text wx-if="{{item.deviceStatus == 0 }}"  class="stateTip offLine">离线</text>
+          <text wx-if="{{item.deviceStatus == 2 }}" class="stateTip isWork"> 工作</text>
+          <text  class="stateTip isWork ml-10 {{item.state ? 'isWorked' : 'isWork'}}"> 当日{{item.state ? '已消': '未消'}}</text>
+        </view>
+      </view>
+      <view class="busItem-text">
+        <view class="busItem-p">
+          {{item.vehicleNo}} <view class="line"></view> {{item.num}}
+        </view>
+        <text class="busItem-p">{{}} 2台设备</text>
+      </view>
+    </view>
+  </view>
+  <view class='footer bg-white'>
+    <footerBtn btnText="开始消杀" ></footerBtn>
+  </view>

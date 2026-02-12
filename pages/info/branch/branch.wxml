@@ -1,0 +1,26 @@
+<view calss="branch">
+  <view class="branchTitle">
+    <image class="branchImg" src="../../../img/dept.png"></image>
+    <view wx:if="{{deptIdList.length>0}}">
+      <view class="names" wx:for="{{deptIdList}}" bindtap="setDept" data-id="{{item.id}}" data-index="{{index}}"> {{item.name}} 
+        <text  class='iconfont  icon-right'></text>
+      </view>
+    </view>
+    <text wx:else="">机构选择</text>
+  </view>
+  <view class="branchList" >
+    <view  wx:for="{{branchList}}" class="branchItem d-flex flex-space-between">
+      <text class="deptName {{deptId == item.deptId ? 'deptNameActive' : '' }}"  bindtap="getId" data-depeId="{{item.deptId}}" data-deptName = "{{item.deptName}}">{{item.deptName}}</text>
+      <text class='iconfont  icon-right'  bindtap="checkChild"  data-child="{{item.children}}" data-depeId="{{item.deptId}}" data-deptName = "{{item.deptName}}"></text>
+    </view>
+  </view>
+  <!--底部固定按钮-->
+  <view class="footerBtn" >
+    <view class="footerBtns">
+      <view  bindtap="backTotal" class="nowBtn editBtn" >
+        完成
+      </view>
+    </view>
+    <view style="height: {{ safeBottom >0 ? safeBottom : 8 }}rpx;width: 100%;"></view>
+  </view>
+</view>

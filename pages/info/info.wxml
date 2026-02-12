@@ -1,0 +1,170 @@
+<!--pages/info/info.wxml-->
+<view class="container census">
+  <view class=" depBox" bindtap="getDepList">
+    <view class='iconfont  icon-zuzhi'  style="color:#88A5CF;font-size: 40rpx;"> </view>
+    <view class="dep_text">{{deptName}}</view>
+    <text class='iconfont icon-right'></text>
+  </view>
+  <!--tab-->
+  <view class="tabs">
+    <text class="stateTab {{tabActive == 1 ? 'tabActive' : ''}}" data-type ="1" bindtap="checkTab">净化</text>
+    <text class="stateTab {{tabActive == 2 ? 'tabActive' : ''}}" data-type ="2" bindtap="checkTab">消杀</text>
+  </view>
+   <view wx:if="{{tabActive == 1 ? hasAirDatas : hasDisDatas }}">
+  <view class="censusBox mar-b20">
+    <view class="first-text mar-b30">设备信息 </view>
+    <view class="censusCon">
+      <view class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/deviceNum.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">设备数</view> 
+          <view class="num-text">{{deviceNum}}</view>
+        </view>
+      </view> 
+      <view class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/carNum.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">车辆数</view> 
+          <view class="num-text">{{carNum}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="censusCon1 mar-b40 grid2">
+    <view class="statusBox d-flex online">
+      <text class="statusP">在线 </text>
+      <text class="statusP-num ml-20">{{onlineNum}}</text>
+    </view>
+    <view class="statusBox d-flex offline" style="margin-left: 50rpx;">
+      <text class="statusP">离线</text>
+      <text class="statusP-num ml-20">{{offlineNum}}</text>
+    </view>
+    <!-- <view class="statusBox fluid " wx:if="{{tabActive == 2}}">
+      <text class="statusP">缺液</text>
+      <text class="statusP-num">{{fluidNum}}</text>
+    </view> -->
+  </view>
+  <view class="censusBox mar-b40" wx:if="{{tabActive == 2}}">
+    <view class="first-text mar-b30"> 消杀信息 </view>
+    <view class="censusCon">
+      <view class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/dayCar.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">日消杀车辆</view> 
+          <view class="num-text">{{dayCar}}</view>
+        </view>
+      </view> 
+      <view  class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/dayXsNum.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">日消杀次数</view> 
+          <view class="num-text">{{dayXsNum}}</view>
+        </view>
+      </view>
+      <view class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/dayXsPace.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">日消杀进度</view> 
+          <view class="num-text">{{dayXsPace}}%</view>
+        </view>
+      </view>
+      <view class="col-2 d-flex flex-align-center">
+        <view class="censusImg">
+          <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/daylongNum.png" />
+        </view>
+        <view class="">
+          <view class="first-text color-06  lineH45">日消杀时长</view> 
+          <view class="num-text">{{daylongNum}}min</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <!--历史消杀情况 -->
+  <view class="censusBox mar-b20"  wx:if="{{tabActive == 2}}">
+    <view class=" mar-b30 d-flex flex-space-between flex-align-center">
+      <text class="first-text">历史消杀情况</text>  
+      <view>
+        <text class="lastP {{ hisDay == 7 ? 'active' :''}} " data-num ='7' bindtap="setHis">近7日</text>
+        <text  class="lastP {{ hisDay == 30 ? 'active' :''}} " data-num ='30' bindtap="setHis">近30日</text>
+      </view>
+    </view>
+    <view class="w690 bg-white blockBar">
+      <view class="censusCon">
+        <view class="col-2 d-flex flex-align-center">
+          <view class="censusImg"> 
+            <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/xsNum.png" />
+          </view>
+          <view class="">
+            <view class="statusP ">消杀次数</view> 
+            <view class="statusP-num ">{{ totalCount }}</view>
+          </view>
+        </view> 
+        <view class="col-2 d-flex flex-align-center" style="padding: 0rpx; width: 330rpx; ">
+          <view class="censusImg">
+            <van-image width="80rpx" height="80rpx"  fit="contain" src="/img/info/xsTimelong.png" />
+          </view>
+          <view class="">
+            <view class="statusP" > 消杀时长 </view> 
+            <view class="statusP-num">{{totalTime}}</view>
+          </view>
+        </view> 
+      </view>
+      <view class="chartBarBox">
+        <ec-canvas id="chartBar" canvas-id="mychart-bar" ec="{{ deviceBars }}"></ec-canvas>
+      </view>
+    </view>
+  </view>
+  <!--净化数据-->
+  <view  wx:if="{{tabActive == 1}}">
+    <view class="censusBox mar-b20" > 
+      <view class=" mar-b30 d-flex flex-space-between flex-align-center">
+        <text class="first-text">空气质量占比</text>  
+      </view>
+      <view class="airPBox">
+        <ec-canvas id="chartAirProportion" canvas-id="chartAirProportion" ec="{{ airProportions }}"></ec-canvas>
+      </view> 
+    </view>
+    <view class="censusBox mar-b20 hei"  wx:if="{{tabActive == 1}}" > 
+      <view class=" mar-b30 d-flex flex-space-between flex-align-center">
+        <text class="first-text">空气质量分析</text>
+      </view>
+      <view class="airABox">
+        <ec-canvas id="chartAirAnalysis" canvas-id="chartAirAnalysis" ec="{{ airAnalysiss }}"></ec-canvas>
+      </view> 
+    </view>
+    <view class="censusBox mar-b40 hei"  wx:if="{{tabActive == 1}}" > 
+      <view class=" mar-b30 d-flex flex-space-between flex-align-center">
+        <text class="first-text">实时净化情况</text>
+      </view>
+      <view class="airABox">
+        <ec-canvas id="chartRealTime" canvas-id="chartRealTime" ec="{{ realTimes }}"></ec-canvas>
+      </view> 
+    </view>
+  </view>
+</view>
+  <view class="w-100" style="margin-top: 100rpx; margin-bottom: 45rpx;" wx:else>
+    <view class="mar-b45"> 
+      <image  class="banner-denied" src="../../img/denied.png"></image>
+    </view>
+    <view class="noText">
+      无数据
+    <!-- 手机号暂无权限，请联系管理员 -->
+    </view>
+  </view>
+</view>
+
+<view style="height: 100rpx;"> </view>
+
+
+
+

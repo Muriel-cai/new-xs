@@ -1,0 +1,72 @@
+
+page{
+  background: #F9F9F9;
+}
+.planList{
+  position: relative;
+  width: 680rpx;
+  margin-left: 40rpx;
+  margin-top: 30rpx;
+  margin-right: 30rpx;
+}
+.leftLine{
+  position: absolute;
+  width: 1px;
+  top:30rpx;
+  left: 0;
+  bottom: 30rpx;
+  border-left: 1px  dashed rgba(229,229,229,1);
+}
+.planMain{
+  position: relative;
+  width: 680rpx;
+  padding-left:30rpx ;
+  margin-bottom: 30rpx;
+}
+.timeTitle{
+
+}
+.timeList{
+  background: #fff;
+  width: 560rpx;
+  border-radius: 18rpx;
+ 
+}
+.timeItem{
+  position: relative;
+  height: auto;
+  padding: 15rpx 30rpx;
+}
+.timeCon {
+  height: 40rpx;
+}
+.point{
+  position: absolute;
+  width: 18rpx;
+  height: 18rpx;
+  left:-8.5rpx;
+  top: 12rpx;
+  border-radius:50% ;
+  background:#F9F9F9;
+}
+.point0{
+  border:1px solid #FF9F18;
+}
+.point1{
+  border:1px solid #1677FF;
+}
+.point2{
+  border:1px solid #B620E0;
+}
+.point3{
+  border:1px solid #04B578;
+}
+.point4{
+  border:1px solid #F93A4A;
+}
+.point5{
+  border:1px solid #3AA8F9;
+}
+.point6{
+  border:1px solid #9ec007 ;
+}

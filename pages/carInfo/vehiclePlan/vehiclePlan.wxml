@@ -1,0 +1,32 @@
+<!--pages/carInfo/vehiclePlan/vehiclePlan.wxml-->
+<view class="container pad-b120">
+  <!-- <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="消杀计划"  iconTheme="white" back="{{true}}" home="{{false}}" bindback="handerback" bindhome="handerhome" color="#fff">    
+      </navBar>
+  </view> -->
+  <view class="container planList" >
+  <view class="leftLine"> </view>
+    <view class="planMain" wx:for="{{planList}}" wx:key="{{index}}">
+      <view class="point point{{index}}"></view>
+      <view class="w-100 d-flex flex-space-between ">
+        <view class="timeTitle first-text">{{item.data}}</view>
+        <view class="timeList">
+          <view class="w-100 timeItem border-b" wx:for="{{item.itemList}}" wx:for-item="ind" wx:key="id">
+            <view class="w-100 d-flex flex-space-between flex-align-center timeCon ">
+              <view class="timeBox">
+                <text class="mar-r130 sec-text color-block">{{ind.time}}</text>
+                <text class="sec-text color-block">{{ind.timeLone}}min</text>
+              </view>
+              <view class="operBox">
+                <block>
+                  <text  class="stateTip {{ind.state == 1 ? 'color-suc' : 'color-fail' }}" bindtap="getState" data-state="{{ind.state}}"> {{ind.state == 1 ? '启用' : '停用'}} </text>
+                </block>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,11 @@
+<!--pages/me/account/account.wxml-->
+<view class="container bg-white pad-b120">
+  <view>
+    <van-cell title="账号管理" value="{{mobile}}" />
+  </view>
+  <!--底部固定按钮-->
+<view class="footerBtn">
+  <view  bindtap="closeAccount" class="nowBtn hasEdit">退出登录</view>
+  <view style="height: {{ safeBottom >0 ? safeBottom : 8 }}rpx;width: 100%;"></view>
+</view>
+</view>

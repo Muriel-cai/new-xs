@@ -1,0 +1,221 @@
+/* pages/carInfo/searchList/searchList.wxss */
+.boxS{
+  height:100vh;
+  box-sizing: border-box !important;
+}
+.searchBox1{
+  position: fixed;
+  width: 100%;
+  height: 98rpx;
+  top:0;
+}
+.searchCon{
+  position: relative;
+  width: 680rpx;
+  margin: 0 auto;
+}
+.mainCon{
+  position: relative;
+  margin-top: 100rpx;
+}
+.deleteIcon{
+  display: inline-block;
+  width: 50rpx;
+  height: 50rpx;
+  font-size: 40rpx;
+}
+.searchList{
+  position: relative;
+  padding: 30rpx;
+}
+.searchCon{
+  position: relative;
+  width: 100%;
+}
+.item{
+  display: inline-block;
+  background: #fff;
+  padding: 10rpx 20rpx;
+  border-radius:8px ;
+  margin-right: 20rpx;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: rgba(0,0,0,0.85);
+  font-weight: 400;
+}
+.rotatex-180{
+  transition: rotatex(180deg);
+}
+.searchBox1 {
+  z-index: 5;
+}
+.searchBox1 .van-search{
+  padding: 17rpx 24rpx;
+}
+.searchBox1 .van-search .van-search__field {
+  height: 32px;
+}
+.searchBox1 .van-search .van-field__control{
+  height: 22px;
+  min-height: 22px;
+  line-height: 22px;
+}
+
+.backTop{
+  position: fixed;
+  z-index: 99;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  bottom: 50rpx;
+  right: 22rpx;
+  background: #fff;
+  text-align: center;
+  padding: 16rpx 0;
+  box-shadow: 0px 0px 4px 2px rgba(0,0,0,0.2);
+}
+.backTop_icon{
+  display: block;
+  font-size: 40rpx;
+  color:#275BA7;
+  margin: 5rpx 0 0;
+}
+.backTop_text{
+  display: block;
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+.busBox{
+  margin-top: 110rpx;
+  padding: 0 30rpx;
+  padding-bottom: 200rpx;
+}
+.busList{
+  position: relative;  
+  display: flex;
+  align-items: center;                                                                                                  
+  /* width: 100%; */
+  border-radius :16px;
+  padding-left: 80rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+}
+.busCheckbox{
+  position: absolute;
+  z-index:2;
+  left:30rpx;
+}
+.busItem-info{
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 24rpx 32rpx;
+}
+
+/* 净化 */
+.purify {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 0rpx;
+  background: #fff;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+}
+.purifyTitle{
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 17rpx 32rpx;
+  align-items: center;
+  line-height: 50rpx;
+}
+.titleCar .numberplate{
+  position: relative;
+ 
+}
+.titleCar .carNum{
+  display: inline-block;
+  min-width: 150rpx;
+  font-family: PingFangSC-Semibold;
+  font-size: 36rpx;
+  color: #000000;
+  font-weight: 600;
+  padding-right: 15rpx;
+  margin-right:15rpx;
+}
+.titleCar .numberplate::after{
+ position: absolute;
+ width: 2px;
+ height: 38rpx;
+ top: 6rpx;
+ content: '';
+ background: #000000;
+ right: 0;
+}
+.purifyInfo{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  border-top: 1px solid #E5E5E5 ;
+
+}
+.purifyInfo-item{
+  font-family: PingFangSC-Regular;
+  font-size: 36rpx;
+  color: #000000;
+  line-height: 50rpx;
+  font-weight: 400;
+  border-bottom: 1px solid #E5E5E5 ;
+  padding: 15rpx 30rpx;
+}
+.purifyInfo-item:nth-child(1){
+  border-right: 1px solid #E5E5E5 ;
+}
+.purifyInfo-item:nth-child(3){
+  border-bottom:none;
+  border-right: 1px solid #E5E5E5 ;
+}
+.purifyInfo-item:nth-child(4){
+  border-bottom:none
+}
+.purifyInfo-item .desc{
+  display: inline-block;
+  min-width: 85rpx;
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.40);
+  font-weight: 400;
+}
+.sup{
+  font-size: 20rpx;
+}
+.sub{
+  font-size: 26rpx;
+}
+/* .AQItap{
+  display: inline-block;
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 400;
+  line-height: 30rpx;
+ padding: 0 6px;
+ border-radius: 2px;
+} */
+/* .level0{
+  background:#07C160;
+}
+.level1{
+  background:#7D9FF3;
+}
+.level2{
+  background:#78849F;
+}
+.level3{
+  background:#EFC957;
+}
+.level4{
+  background:#DD846B;
+}
+.level5{
+  background:#754644;
+} */

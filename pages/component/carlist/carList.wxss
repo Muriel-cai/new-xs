@@ -1,0 +1,51 @@
+@import '../../../css/style.wxss';
+.busItem{
+  position: relative;
+  width: 590rpx;
+  height: auto;
+  padding: 20rpx 0rpx;
+}
+.busItem-name{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 50rpx;
+  margin-bottom: 4rpx;
+  /* line-height: 50rpx; */
+  /* margin-bottom: 8px; */
+}
+.numberplate{
+  display: inline-block;
+  min-width: 150rpx;
+  font-family: PingFangSC-Semibold;
+  font-size: 36rpx;
+  color: #000000;
+  font-weight: 600;
+  line-height: 50rpx;
+}
+.busItem-text{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.busNum{
+  font-size: 28rpx;
+  color: rgba(0,0,0,0.60);
+  margin-left: 20rpx;
+}
+.busItem-p{
+  height: 40rpx;
+  font-size: 28rpx;
+  line-height: 40rpx;
+  color:  rgba(0,0,0,0.60);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+}
+.line{
+  display: inline-block;
+  height: 28rpx;
+  width: 2rpx;
+  background-color: rgba(0,0,0,0.60);
+  margin: 0 10rpx;
+}

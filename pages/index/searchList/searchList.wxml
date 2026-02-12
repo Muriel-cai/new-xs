@@ -1,0 +1,95 @@
+<!--pages/carInfo/searchList/searchList.wxml-->
+<view class="container pad-b120">
+  <view class="searchBox1" >
+    <form action="/">
+      <van-search
+        class="searchCon"
+        right-icon="search"
+        left-icon=""
+        placeholder="请输入车牌号、所属部门等关键词"
+        value="{{content}}"
+        clearable= false
+        bind:search="onKeyworkSearch"
+        bind:change="onChangeVal"
+        shape="round"
+        background="#275BA7"
+      >
+      </van-search>
+    </form>
+  </view>
+  <view class="mainCon" >
+    <view class="searchList" wx:if="{{!isSearch}}">
+      <view wx:if="{{listData.length> 0}}">
+        <view class="w-100 d-flex flex-space-between flex-align-center">
+          <text class="first-text">搜索历史</text>
+          <view  class='iconfont icon-delete deleteIcon'  bindtap="deleteAll" > </view>
+        </view>
+        <view class="searchCon" >
+          <view class="item " wx:for="{{listData}}" wx:key="index" bindtap="setContent" data-text ="{{item}}">
+          {{item}}
+          </view>
+          <!-- <view wx:if="{{listData.length >10}}" class="item iconfont {{ isMore ? ' icon-up' : ' icon-down'}}" bindtap="showMore"> </view> -->
+        </view>
+      </view>
+    </view>
+      <!--公交车列表-->
+     
+    <view wx-else>
+    <!--公交车净化列表-->
+    <view class="busBox" wx:if="{{hasData && type ==0}}" >
+      <view class="purify busItem"  wx:for="{{purifyList}}" wx:for-item="item" wx:key="index" wx:for-index="index" bindtap="toPurifyInfo" data-item ="{{item}}">  
+        <view class="purifyTitle">
+          <view class="titleCar">
+            <text class="numberplate carNum">{{item.customNo}}  </text> 
+            <text class="carNum"> {{item.vehicleNo}}</text>
+          </view>
+          <view  class="stateTip  {{item.deviceList[0].online ? 'onLine' : 'offLine'}}"> {{item.deviceList[0].online ? '在线': '离线'}}</view>
+        </view>
+        <view wx:if="{{item.deviceList[0].online}}">
+          <view class="purifyInfo" wx:for="{{item.deviceList}}" wx:for-item="a" wx:key="ind" wx:for-index="ind" >
+            <view class="purifyInfo-item"><text class="desc">AQI</text> {{a.AQI}}
+            <text class="AQItap {{'level'+setArr.checkArray(AQIarr,a.AQI)}}">{{AQItap[setArr.checkArray(AQIarr,a.AQI)]}}</text> 
+            </view>
+            <view class="purifyInfo-item"><text class="desc">温度</text>{{a.Temp}}<text class="sub">°C</text></view>
+            <view class="purifyInfo-item"><text class="desc">PM2.5</text>{{a.PM25}}<text class="sub">ug/m³</text> </view>
+            <view class="purifyInfo-item"><text class="desc">TVOC</text> {{a.TVOC}}<text class="sub">mg/m³</text> </view>
+          </view>
+        </view>
+      </view>
+    </view>
+      <view class="busBox" wx:if="{{hasData && type ==1}}" >
+        <van-checkbox-group value="{{ vehicleResult }}" bind:change="vehicleCheck"></van-checkbox-group>
+        <view class="busList" wx:for="{{busList}}" wx:for-item="list" wx:for-index="index">
+          <van-checkbox class="busCheckbox" name="{{list.customNo}}"> </van-checkbox>
+          <carList 
+          vehicleNo="{{list.vehicleNo}}"
+          vehicleId= "{{list.vehicleId}}"
+          customNo="{{list.customNo}}"
+          waterLevel="{{list.waterLevel}}" 
+          fogLevel='{{fogLevel}}' 
+          deviceStatus="{{list.deviceStatus}}" 
+          deptName="{{list.deptName}}"
+          deviceNo = "{{list.deviceNo}}" 
+          lineNo= "{{list.lineNo}}"
+          num= "{{list.deviceList.length}}"
+          online= "{{list.online}}"
+          state = "{{list.state}}"
+          waterLevel = "{{list.waterLevel}}"
+          deviceNos = "{{list.deviceNos}}"
+          disinfectTimeLong = "{{list.disinfectTimeLong}}"
+          posFlagitem = "{{list.posFlagitem}}"
+          bindtoCarInfo="toCarInfo"
+          /> 
+        </view>
+      </view>
+      <view wx:if="{{!hasData}}" class="bg-white container boxS" >
+        <noData  noDataBg="../../../img/noPosition.png" textTips="暂无数据" marginTop="0rpx" imgW="416rpx" imgH="365rpx"> </noData>
+      </view>
+    </view>
+  </view>
+ <!--置顶-->
+ <view class="backTop" wx-if="{{backTop}}" bindtap="backTopFun">
+      <text class='iconfont  icon-vertical-align-top backTop_icon' > </text> 
+      <text class="backTop_text">置顶</text>
+    </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "ec-canvas": "../../ec-canvas/ec-canvas"
+  },
+  "navigationBarTitleText" :"净化详情",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 30
+}

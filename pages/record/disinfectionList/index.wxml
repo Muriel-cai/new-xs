@@ -1,0 +1,69 @@
+<!--pages/record/record.wxml-->
+ <!--搜索-->
+ <view class="container">
+  <view class="searchBox1" >
+    <form action="/">
+      <van-search
+        class="searchCon"
+        right-icon="search"
+        left-icon=""
+        placeholder="请输入车牌号、所属部门等关键词"
+        value="{{content}}"
+        clearable= false
+        bind:search="onKeyworkSearch"
+        bind:change="onChangeVal"
+        shape="round"
+        background="#275BA7"
+      >
+      </van-search>
+    </form>
+  </view>
+  <!--置顶-->
+  <view class="backTop" wx-if="{{backTop}}" bindtap="backTopFun">
+    <text class='iconfont  icon-vertical-align-top backTop_icon' > </text> 
+    <text class="backTop_text">置顶</text>
+  </view>
+  <view  style="margin-top: {{navigationBarAndStatusBarHeight}}px;">
+    <van-tabs bind:click="tabClick" sticky border="false" color="#275BA7" title-active-color="#275BA7" offset-top="{{ navigationBarAndStatusBarHeight+40+10 }}">
+      <van-tab title="净化">
+        <view class="mar-t20">
+        <recordPurify purifyList="{{purifyList}}" bind:toPurify="toPurify"></recordPurify>
+        </view>
+      </van-tab>
+      <van-tab title="消杀">
+        <view >
+          <view class="choseBox ">
+            <view class="choseText" bindtap="choseTime">
+              {{choseText}} <text class='iconfont icon-calendar' > </text>
+            </view>
+          </view>
+          <recordDisin notesList = "{{notesList}}" disinfection="{{disinfection}}"></recordDisin>
+        </view>
+       
+      </van-tab>
+    </van-tabs>
+  </view>
+  <view wx:if="{{tabStyle == 0 ? purifyList.length<1 : notesList.length<1}}" class="bg-white container boxS" >
+    <noData  noDataBg="../../../img/noPosition.png" textTips="暂无数据" marginTop="170rpx" imgW="416rpx" imgH="365rpx"> </noData>
+  </view>
+</view>
+<!-- <view class="container  pad-y100">
+  
+ 
+</view> -->
+<!-- 时间选择面板 -->
+<view  wx:if="{{showPlan}}">
+  <van-calendar
+    type="range"
+    class="recordCalendar"
+    show="true"
+    formatter="{{ formatter }}"
+    min-date="{{ minDate }}"
+    color="#214F8E"
+    bind:close="closePlan"
+    bind:confirm="getTimeing"
+  />
+</view>
+<view style="height:{{navH}}rpx;width: 100%;"></view>
+
+

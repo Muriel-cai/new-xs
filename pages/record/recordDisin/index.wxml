@@ -1,0 +1,28 @@
+
+<view >
+  <view class="container notesList" wx:for="{{notesList}}"  wx:key="index" wx:for-index="index">
+    <view class="timeTitle">{{item}}</view>
+    <view class="itemCon bg-F9">
+      <view class="w-100 timeItem" wx:for="{{disinfection}}" wx:for-item="ind" wx:key="id"  wx:if="{{item == ind.data}}">
+        <view class=" d-flex flex-space-between flex-align-center timeCon ">
+          <view>
+            <text class="customNo">{{ind.customNo}}</text> 
+            <text> {{ind.vehicleNo}}</text>
+            <block>
+              <text  class="stateTip {{ind.status == 0 ? 'onLine' : 'isFail' }} " bindtap="getState" data-state="{{ind.status}}" data-resultMsg= "{{ind.resultMsg}}" data-all="{{ind}}"> {{ind.status == 0 ? '成功' : '失败'}} </text>
+            </block>
+          </view>
+          <text class="xsTime min-w100">{{ind.time}}</text>
+        </view>
+        <view class="timeBox">
+          <view> <text class="xsTimeP">路线 </text> {{ind.lineNo}}</view>
+          <view> <text class="xsTimeP">安装位置 </text> {{posFlagArr[ind.posFlag]}}</view>
+          <view> <text class="xsTimeP">消杀时长</text>{{ind.timeLong}}</view>
+          <view wx:if="{{ind.status !== 0}}">
+            <text class="xsTimeP">失败原因</text> <text class="color-fail">{{ind.resultMsg}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

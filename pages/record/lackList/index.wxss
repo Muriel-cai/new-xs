@@ -1,0 +1,44 @@
+/* pages/record/lackList/index.wxss */
+.lackNum{
+  padding: 20rpx 30rpx;
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.60);
+  font-weight: 400;
+  line-height: 37rpx;
+  border-bottom:1px solid rgba(229,229,229,1);
+}
+.lackItem{
+  padding: 20rpx 30rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  border-bottom:1px solid rgba(229,229,229,1);
+  color: #000;
+  font-size: 34rpx;
+  background: #fff;
+}
+.customNo{
+  padding-right: 30rpx;
+  position: relative;
+  font-family: PingFangSC-Regular;
+}
+.afterLine{
+  padding-right: 30rpx;
+}
+.afterLine::after{
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  right: 14rpx;
+  width: 1px;
+  height: 36rpx;
+  background: #333;
+}
+.lackTip{
+  display: inline-block;
+  background: rgba(250,81,81,0.10);
+  font-size: 26rpx;
+  color: #FA5151;
+  font-weight: 400;
+  margin-left: 30rpx;
+}

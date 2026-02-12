@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "noData": "../../component/noData/noData",
+    "van-search": "@vant/weapp/search/index",
+    "carList": "../../component/carlist/carList",
+    "footerBtn": "../../component/footerBtn/footerBtn",
+    "van-checkbox": "@vant/weapp/checkbox/index",
+    "van-checkbox-group": "@vant/weapp/checkbox-group/index"
+  },
+  "navigationBarTitleText" :"公共消杀",
+  "enablePullDownRefresh": false,
+  "onReachBottomDistance": 30
+}

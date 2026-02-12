@@ -1,0 +1,5 @@
+/* pages/me/account/account.wxss */
+.nowBtn{
+  height: 88rpx;
+  line-height: 88rpx;
+}

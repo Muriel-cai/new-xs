@@ -1,0 +1,67 @@
+/* pages/record/record.wxss */
+.pad-y100{
+  padding: 100rpx 0;
+}
+page{
+  background: #fff;
+}
+.searchBox1{
+  /* position: fixed; */
+  position: sticky;
+  width: 100%;
+  height: auto;
+  top:0;
+  z-index: 5;
+}
+.searchBox1 .van-search{
+  padding: 17rpx 24rpx;
+}
+.searchBox1 .van-search .van-search__field {
+  height: 32px;
+}
+.searchBox1 .van-search .van-field__control{
+  height: 22px;
+  min-height: 22px;
+  line-height: 22px;
+}
+.backTop{
+  position: fixed;
+  z-index: 99;
+  width: 100rpx;
+  height:68rpx;
+  border-radius: 50%;
+  bottom: 120rpx;
+  right: 22rpx;
+  background: #fff;
+  text-align: center;
+  padding: 10rpx 0 20rpx;
+  box-shadow: 0px 0px 4px 2px rgba(0,0,0,0.2);
+}
+.backTop_icon{
+  display: block;
+  font-size: 40rpx;
+  color:#275BA7;
+  margin: 5rpx 0 0;
+}
+.backTop_text{
+  display: block;
+  font-size: 20rpx;
+  line-height: 30rpx;
+}
+
+.choseBox{
+  height: 48rpx;
+  color: #275BA7;
+  text-align: right;
+  line-height: 38rpx;
+  font-size: 26rpx;
+  padding: 10rpx 30rpx 0;
+  background: #F9F9F9;
+}
+.choseText{
+  display: inline-block;
+  margin-right: 10rpx;
+}
+.stateTip{
+  margin-left: 20rpx;
+}

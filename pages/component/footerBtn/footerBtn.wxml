@@ -1,0 +1,11 @@
+<!--pages/component/footerBtn/footerBtn.wxml-->
+<view class="footerBtn">
+  <view class="footerBtns">
+    <view bindtap="secFun" class="stopBtn editBtn {{extClass2}}" wx-if="{{btnText2 }}">{{btnText2}}</view>
+    <view bindtap="nowFun" class="nowBtn editBtn {{extClass}}" data-status = "{{status}}">
+      <text class='iconfont  {{iconName}}' > </text> 
+    {{btnText}}</view>
+  </view>
+  <!-- style="height: {{ safeBottom >0 ? safeBottom : 8 }}rpx;width: 100%; -->
+  <view style="{{btninnerStyle}} "></view>
+</view>

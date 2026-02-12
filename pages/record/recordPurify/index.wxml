@@ -1,0 +1,12 @@
+<view class="mar-t20">
+  <view class="recordList"  wx:for="{{purifyList}}" wx:for-item="item" wx:key="index" >
+    <view class=" d-flex flex-space-between recordItem " bindtap="toPurify" data-vehicleId= "{{item.vehicleId}}" >
+      <view>
+        <text class="afterLine"> {{item.vehicleNo}}</text>
+        <text class="customNo">{{item.customNo}}</text> 
+        <!-- <text class="stateTip onLine">{{item.state}} 在线</text> -->
+      </view>
+      <text class='iconfont icon-right'></text>
+    </view>
+  </view>
+</view>

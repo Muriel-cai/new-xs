@@ -1,0 +1,54 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="公共消杀" color="#fff">    
+    </navBar>
+  </view>
+    <view class="topBanner">
+      <image class="banner-bg" src="../../img/bg.png" ></image>
+      <view class="banner">
+        <image class="banner-info" src="../../img/font.png" ></image>
+        <image class="banner-pro" src="../../img/product.png"></image>
+      </view>
+    </view> 
+    <view class="loginBox  " >
+      <view class="mar-t130" wx-if="{{getPhone && loginType}}">
+        <view class="login-text mar-b30">获取您的手机号用于登录注册</view>
+        <view class="loginBtnBox mar-b30">
+          <van-button class="refuseBtn" plain  type="default" bindtap="refuseFn">拒绝</van-button>
+          <van-button class="mar-10" type="primary" bindtap="lanyaTap" color="#275BA7" open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">允许</van-button > 
+        </view>
+        <view  class="login-tips">请确认授权登陆手机为公共消杀预留手机</view>
+      </view>
+      <view wx:else class="marAuto" >
+      <view  class="mainBox"> 
+        <van-cell-group>
+          <van-field
+            value="{{ userName }}" 
+            clearable
+            label="账号"
+            placeholder="请输入账号"
+            bind:change="onChangeName"
+          />
+          <view class="pd1"></view>
+          <van-field
+            value="{{ password }}"
+            type="{{passwordType ? 'password' : 'text'}}"
+            label="密码"
+            placeholder="请输入密码" 
+            bind:change="onChangePw"
+            icon="{{passwordType ? 'closed-eye' : ''}}"
+            border="{{true}}"
+            use-button-slot
+          >
+          <van-button class="paddBtn" slot="button" size="mini" type="primary" bindtap="checkType"> </van-button>
+          </van-field>
+        </van-cell-group>
+      </view>
+      <view class="mainBox mar-t80">
+        <van-button class="" type="primary"  color="#275BA7" block round  open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">登录</van-button > 
+      </view>
+    </view>
+      <view  class="login-tag color-base" bindtap="setAccount">{{loginType  ? '账号登录' : '微信账号登录'}} </view>
+    </view>
+</view>

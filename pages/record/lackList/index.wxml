@@ -1,0 +1,11 @@
+
+<view class="lackBox"> 
+  <view class="lackNum">当前共{{num}}辆缺液</view>
+  <view class="lackList"  wx:for="{{lackList}}" wx:for-item="ind" wx:key="id" >
+    <view class=" d-flex  lackItem ">
+      <text class="afterLine"> {{ind.vehicleNo}}</text>
+      <text class="customNo">{{ind.customNo}}</text> 
+      <text class="stateTip lackTip">缺液</text>
+    </view>
+  </view>
+</view>

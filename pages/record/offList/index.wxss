@@ -1,0 +1,59 @@
+.statusBox{
+  padding: 20rpx 30rpx 10rpx;
+  justify-content: flex-end;
+}
+.offType{
+  display: inline-block;
+  padding: 4rpx 32rpx;
+  font-size: 28rpx;
+  color: rgba(0,0,0,0.60);
+  font-weight: 500;
+}
+.active{
+  color: #275BA7;
+  background: rgba(23,117,255,0.09);
+  border-radius: 20rpx;
+}
+.offNum{
+  padding: 20rpx 30rpx;
+  font-family: PingFangSC-Regular;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.60);
+  font-weight: 400;
+  line-height: 37rpx;
+  border-bottom:1px solid rgba(229,229,229,1);
+}
+.offItem{
+  padding: 20rpx 30rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  border-bottom:1px solid rgba(229,229,229,1);
+  color: #000;
+  font-size: 34rpx;
+  background: #fff;
+}
+.customNo{
+  padding-right: 30rpx;
+  position: relative;
+  font-family: PingFangSC-Regular;
+}
+.afterLine{
+  padding-right: 30rpx;
+}
+.afterLine::after{
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  right: 14rpx;
+  width: 1px;
+  height: 36rpx;
+  background: #333;
+}
+.offTip{
+  display: inline-block;
+  background: #E5E5E5;
+  font-size: 26rpx;
+  color: rgba(0,0,0,0.60);
+  font-weight: 400;
+  margin-left: 30rpx;
+}

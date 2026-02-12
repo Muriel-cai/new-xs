@@ -1,0 +1,11 @@
+<!--pages/me/company/company.wxml-->
+<view class="container bg-white pad-b120">
+  <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="所属公司"  back="{{true}}"  iconTheme="white" home="{{false}}" bindback="handerback" bindhome="handerhome" color="#fff">    
+      </navBar>
+  </view>
+  <view>
+    <van-cell title="公司"  value="{{deptName}}" />
+    <van-cell title="部门"  value="{{deptName}}" />
+  </view>
+</view>

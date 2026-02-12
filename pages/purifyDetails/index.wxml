@@ -1,0 +1,53 @@
+<wxs module="setArr" src="../../utils/setArr.wxs"></wxs>
+<view class="w690 ">
+  <view class="purify">
+    <view class="purifyTitle">
+      <view class="titleCar">
+        <text class="numberplate carNum">{{purifyData.customNo}}  </text> 
+        <text class="carNum">{{purifyData.vehicleNo}}</text>
+      </view>
+      <view  class="stateTip  {{purifyData.deviceList[0].online ? 'onLine' : 'offLine'}}"> {{purifyData.deviceList[0].online ? '在线': '离线'}}</view>
+    </view>
+    <view class="purifyTime">{{purifyData.deviceList[0].activeTime }}</view>
+  </view>
+  <view class="canvasBox">
+    <ec-canvas id="chartAQI" canvas-id="chartAQI" ec="{{ ec }}"></ec-canvas>
+  </view>
+  <view class="purifyInfo">
+    <view class="purifyInfo-item">
+      <text class="itemNum">{{purifyData.deviceList[0].Temp}} <text class="sub">°C</text></text>
+      <text class="stateTip {{'temp'+setArr.checkArray(TempArr,purifyData.deviceList[0].Temp)}}">{{TempTap[setArr.checkArray(TempArr,purifyData.deviceList[0].Temp)]}}</text>
+      <text class="itemDesc">温度</text>
+    </view>
+    <view class="purifyInfo-item">
+      <text class="itemNum">{{purifyData.deviceList[0].Humi}}<text class="sub">%</text></text>
+      <text class="stateTip {{'humi'+setArr.checkArray(HumiArr,purifyData.deviceList[0].Humi)}}">{{HumiTap[setArr.checkArray(CO2arr,purifyData.deviceList[0].Humi)]}}</text> 
+      <text class="itemDesc">湿度</text>
+    </view>
+    <view class="purifyInfo-item">
+      <text class="itemNum">{{purifyData.deviceList[0].CO2}}<text class="sub">PPM</text></text>
+      <text class="stateTip {{'level'+setArr.checkArray(CO2arr,purifyData.deviceList[0].CO2)}}">{{CO2Tap[setArr.checkArray(CO2arr,purifyData.deviceList[0].CO2)]}}
+      </text> 
+      <!-- <text class="stateTip isSuit">优</text> -->
+      <text class="itemDesc">二氧化碳</text>
+    </view>
+    <view class="purifyInfo-item">
+      <text class="itemNum">{{purifyData.deviceList[0].PM25}}<text class="sub">mg/m³</text></text>
+      <text class="stateTip {{'level'+setArr.checkArray(pm25Arr,purifyData.deviceList[0].PM25)}}">{{AQITap[setArr.checkArray(pm25Arr,purifyData.deviceList[0].PM25)]}}</text>
+      <text class="itemDesc">PM2.5</text>
+    </view>
+    <view class="purifyInfo-item">
+      <text class="itemNum">{{purifyData.deviceList[0].TVOC}}<text class="sub">mg/m³</text></text>
+      <text class="stateTip {{purifyData.deviceList[0].TVOC <  0.6 ? 'isSuit' :'isSerious'}} "> {{purifyData.deviceList[0].TVOC <  0.6 ? '符合标准' :'含量超标'}}</text>
+      <text class="itemDesc">TVOC</text>
+    </view>
+    <view class="purifyInfo-item">
+      <text class="itemNum ">{{purifyData.deviceList[0].CHO2}}<text class="sub color-block">mg/m³</text>
+      </text>
+      <text class="stateTip {{purifyData.deviceList[0].CHO2 < 0.1 ? 'isSuit' :'isSerious'}} "> {{purifyData.deviceList[0].CHO2 <  0.1 ? '符合标准' :'含量超标'}}</text>
+      <!-- <text class="stateTip isSerious">污染</text> -->
+      <text class="itemDesc">CH2O</text>
+      <!-- <text class="itemDesc">NO2</text> 存在疑问-->
+    </view>
+  </view>
+</view>

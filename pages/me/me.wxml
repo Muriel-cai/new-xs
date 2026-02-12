@@ -1,0 +1,27 @@
+<!--pages/me/me.wxml-->
+<view class="container bg-white pad-b120">
+ <view class="userInfo mar-b10"  >
+      <view class="userInfo-con">
+        <view class="picBox">
+          <image
+            style="width: 140rpx; height: 140rpx; background-color: #eeeeee;border-radius: 50%;"
+            src="{{avatar}}"
+          ></image>
+        </view>
+        <view class="textInfo">
+          <view class="w-100">
+            <view class="userText userNum  d-flex flex-space-between">
+            <text class="phoneNum">{{userName}}</text>
+            </view>
+            <view class="userText userquit">
+              <text> {{deptName}} </text> 
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  <view>
+    <van-cell title="账号管理" is-link bindtap="toAccount" />
+    <van-cell title="所属公司" is-link bindtap="toCompany"/>
+  </view>
+</view>

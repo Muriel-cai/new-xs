@@ -1,0 +1,65 @@
+<!--pages/carInfo/operation/operation.wxml-->
+
+<view class="container bg-white pad-b120">
+  <view class='nav bg-white'>
+    <navBar background= "#275BA7" title="消杀操作"  iconTheme="white"  back="{{true}}" home="{{false}}" bindback="handerback" bindhome="handerhome" color="#fff">    
+      </navBar>
+  </view>
+  <view  class="blockB" >
+    <view class="tabs d-flex  flex-space-around flex-align-center">
+      <text wx:for="{{tabData}}" :wx:key="{{index}}" bindtap="onChange" data-id ="{{item.id}}" class="tabText {{tabState == item.id ? 'active' : ''}} " > {{item.text}} 
+      </text> 
+    </view>
+    <view  wx:if="{{status != 1}}" class="blockB">
+      <van-cell-group > 
+        <van-field
+          wx:if="{{tabState == 2}}"
+          value="{{Timing}}"
+          label="消杀时间"
+          readonly
+          bind:click-input="setTime"
+          use-button-slot 
+         >
+          <van-button slot="button" type="small ">
+            <view class='iconfont icon-shijian'  style='color:#1677FF;font-size:38rpx;'> </view>
+          </van-button>
+        </van-field>
+        <van-field
+          wx:if="{{tabState == 2}}"
+          label="消杀时长"
+          value="{{ durationYy }}"
+          placeholder=""
+          bind:change="onChangeTimeLone"
+          use-button-slot 
+        >
+        <van-button slot="button" type="small ">分钟</van-button>
+        </van-field>
+        
+        <van-field
+          wx:if="{{tabState == 1}}"
+          label="消杀时长"
+          value="{{ duration }}"
+          placeholder=""
+          bind:change="onChangeTimeLone"
+          use-button-slot 
+        >
+        <van-button slot="button" type="small ">分钟</van-button>
+        </van-field>
+      </van-cell-group>
+      <view class="blockB timeChose">
+        <view class="timeB {{index == timeType ? 'timeActive' : ''}}" wx:for="{{hasTime}}" :wx:key="index" data-index="{{index}}" data-num="{{item}}" bindtap="changTime" >{{item}}分钟
+          <image class="activeIcon" wx:if="{{index == timeType}}" src="../../img/activeIcon.png"></image>
+        </view>
+      </view>
+    </view>
+    <!-- <view wx:else class="bg-white container boxS" >
+      <noData  noDataBg="../../img/working.png" textTips="此设备正在消杀工作中" marginTop="170rpx" imgW="413rpx" imgH="410rpx"> </noData>
+    </view> -->
+  </view>
+</view>
+
+
+
+
+
+
